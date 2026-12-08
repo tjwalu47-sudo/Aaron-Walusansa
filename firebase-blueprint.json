@@ -1,0 +1,410 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private fitness profile, training goals, and streak summary for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Authenticated Firebase user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Athlete display name."
+        },
+        "primaryGoal": {
+          "type": "string",
+          "enum": ["strength", "endurance", "mobility", "balanced"],
+          "description": "Primary fitness objective."
+        },
+        "experienceLevel": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced"],
+          "description": "Training experience tier."
+        },
+        "weeklyWorkoutsTarget": {
+          "type": "number",
+          "description": "Target number of workouts per week (1 to 14)."
+        },
+        "weeklyGoalMinutes": {
+          "type": "number",
+          "description": "Target active training minutes per week (30 to 1500)."
+        },
+        "dailyHydrationGoalMl": {
+          "type": "number",
+          "description": "Daily hydration goal in milliliters (500 to 6000)."
+        },
+        "dailyStepsGoal": {
+          "type": "number",
+          "description": "Daily step count target (1000 to 50000)."
+        },
+        "activeProgramId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Currently selected training program ID."
+        },
+        "currentStreak": {
+          "type": "number",
+          "description": "Current consecutive training/habit streak in days."
+        },
+        "longestStreak": {
+          "type": "number",
+          "description": "Longest recorded streak in days."
+        },
+        "lastWorkoutDate": {
+          "type": "string",
+          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+          "maxLength": 10,
+          "description": "Most recent completed workout date (YYYY-MM-DD) or empty string."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "primaryGoal",
+        "experienceLevel",
+        "weeklyWorkoutsTarget",
+        "weeklyGoalMinutes",
+        "dailyHydrationGoalMl",
+        "dailyStepsGoal",
+        "activeProgramId",
+        "currentStreak",
+        "longestStreak",
+        "lastWorkoutDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Completed workout session record logged by the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["strength", "conditioning", "mobility", "custom"]
+        },
+        "programId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "estimatedCalories": {
+          "type": "number"
+        },
+        "rpe": {
+          "type": "number"
+        },
+        "completedDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "exerciseCount": {
+          "type": "number"
+        },
+        "totalSets": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "programId",
+        "durationMinutes",
+        "estimatedCalories",
+        "rpe",
+        "completedDate",
+        "summary",
+        "notes",
+        "exerciseCount",
+        "totalSets",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyHabitLog": {
+      "title": "DailyHabitLog",
+      "description": "Daily hydration, steps, sleep, protein, mobility, and energy check-in keyed by YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "waterMl": {
+          "type": "number"
+        },
+        "steps": {
+          "type": "number"
+        },
+        "sleepHours": {
+          "type": "number"
+        },
+        "proteinGrams": {
+          "type": "number"
+        },
+        "mobilityDone": {
+          "type": "boolean"
+        },
+        "energyRating": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "date",
+        "waterMl",
+        "steps",
+        "sleepHours",
+        "proteinGrams",
+        "mobilityDone",
+        "energyRating",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BodyMetric": {
+      "title": "BodyMetric",
+      "description": "Body composition and resting heart rate check-in point.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "restingHr": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "date",
+        "weightKg",
+        "restingHr",
+        "note",
+        "createdAt"
+      ]
+    },
+    "CustomRoutine": {
+      "title": "CustomRoutine",
+      "description": "User-authored reusable training routine with bounded exercise lines.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["strength", "conditioning", "mobility"]
+        },
+        "estimatedMinutes": {
+          "type": "number"
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced"]
+        },
+        "exerciseLines": {
+          "type": "array",
+          "description": "Bounded list (1-12) of exercise descriptors."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "estimatedMinutes",
+        "difficulty",
+        "exerciseLines",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "User's active training membership tier capped at $10 USD per month.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "planId": {
+          "type": "string",
+          "enum": ["free", "plus", "pro"]
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": ["monthly", "annual"]
+        },
+        "amountUsd": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "canceled"]
+        },
+        "checkoutMode": {
+          "type": "string",
+          "enum": ["stripe", "sandbox"]
+        },
+        "receiptId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "planId",
+        "billingCycle",
+        "amountUsd",
+        "status",
+        "checkoutMode",
+        "receiptId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only fitness profile and goal preferences."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "Subcollection of completed workout sessions owned by the user."
+    },
+    "/users/{userId}/dailyLogs/{dateId}": {
+      "schema": { "$ref": "#/entities/DailyHabitLog" },
+      "description": "Daily habit tracker documents keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/metrics/{metricId}": {
+      "schema": { "$ref": "#/entities/BodyMetric" },
+      "description": "Body weight and resting heart rate history entries."
+    },
+    "/users/{userId}/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/CustomRoutine" },
+      "description": "User-created custom workout templates."
+    },
+    "/users/{userId}/subscription/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Owner-only membership tier and billing receipt state."
+    }
+  }
+}
